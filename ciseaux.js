@@ -268,6 +268,32 @@
     const sortie = limiter(ouverture * 1.6);
     const tombe = `translate(0 ${chute * chute * h * 0.7}) rotate(${chute * 12} ${gx} ${gy})`;
 
+    // Les quatre photos autour du logo.
+    // Sur ordinateur, elles restent dans les coins. Sur téléphone, elles se rangent
+    // en deux paires, juste au-dessus et juste au-dessous du logo, à sa taille.
+    const course = mobile ? [40, 20] : [60, 30];
+    const quitte = (dx, dy, tourne = 0) => ({
+      opacity: 1 - sortie,
+      transform: `translate(${dx * sortie * course[0]}px, ${dy * sortie * course[1]}px) rotate(${tourne}deg)`,
+    });
+    const marge = 14, ecart = 10;
+    const lc = Math.max(86, Math.min((w - 2 * marge - ecart) / 2, ((h - LH) / 2 - 80) / 0.75, 190));
+    const hc = lc * 0.75 + 38;                                          // hauteur d'un cadre : photo 4/3 + marges + légende
+    const jeu = Math.max(12, Math.min(34, (h - LH) / 2 - hc - 22));     // distance entre les cadres et le logo
+    const haut = (y) => `${Math.max(8, Math.min(h - hc - 8, y)).toFixed(0)}px`;
+    const bordsMobile = { width: `${lc.toFixed(0)}px`, bottom: 'auto' };
+    const cadres = mobile ? [
+      { n: '1', place: 'cadre--1', titre: 'La vitrine', style: { ...bordsMobile, left: `${marge}px`, right: 'auto', top: haut(y0 - jeu - hc - 12), ...quitte(-1, -1, -1.4) } },
+      { n: '5', place: 'cadre--3', titre: 'L’accueil', style: { ...bordsMobile, right: `${marge}px`, left: 'auto', top: haut(y0 - jeu - hc + 6), ...quitte(1, -1, 1.2) } },
+      { n: '3', place: 'cadre--2', titre: 'Le bac', style: { ...bordsMobile, left: `${marge}px`, right: 'auto', top: haut(y0 + LH + jeu + 6), ...quitte(-1, 1, 1.2) } },
+      { n: '4', place: 'cadre--4', titre: 'Les postes', style: { ...bordsMobile, right: `${marge}px`, left: 'auto', top: haut(y0 + LH + jeu - 8), ...quitte(1, 1, -1.4) } },
+    ] : [
+      { n: '1', place: 'cadre--1', titre: 'La vitrine', style: quitte(-1, -1) },
+      { n: '3', place: 'cadre--2', titre: 'Le bac', style: quitte(-1, 1) },
+      { n: '5', place: 'cadre--3', titre: 'L’accueil', style: quitte(1, -1) },
+      { n: '4', place: 'cadre--4', titre: 'Les postes', style: quitte(1, 1) },
+    ];
+
     return html`
       <section className="coupe" ref=${ref}>
         <div className="coupe__ecran">
@@ -294,10 +320,7 @@
             </g>
           </svg>
 
-          <${Photo} n="1" place="cadre--1" titre="La vitrine" style=${{ opacity: 1 - sortie, transform: `translate(${-sortie * 60}px, ${-sortie * 30}px)` }} />
-          <${Photo} n="3" place="cadre--2" titre="Le bac" style=${{ opacity: 1 - sortie, transform: `translate(${-sortie * 60}px, ${sortie * 30}px)` }} />
-          <${Photo} n="5" place="cadre--3" titre="L’accueil" style=${{ opacity: 1 - sortie, transform: `translate(${sortie * 60}px, ${-sortie * 30}px)` }} />
-          <${Photo} n="4" place="cadre--4" titre="Les postes" style=${{ opacity: 1 - sortie, transform: `translate(${sortie * 60}px, ${sortie * 30}px)` }} />
+          ${cadres.map((c) => html`<${Photo} key=${c.n} n=${c.n} place=${c.place} titre=${c.titre} style=${c.style} />`)}
 
           <${Ciseaux} snip=${decoupe * 2.5} lacet=${0.4 * Math.sin(decoupe * Math.PI * 2)} style=${{
             width: `${260 * echelleCiseaux}px`, height: `${320 * echelleCiseaux}px`,
