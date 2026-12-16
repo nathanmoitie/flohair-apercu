@@ -1,0 +1,210 @@
+/* La carte : sièges qui défilent (voir carte.js).
+   Tout ce fichier ne s'applique que si le script a transformé la carte (classe .carte--pin). */
+
+.carte-pin {
+  --etapes: 5;
+  position: relative;
+  height: calc((100vh - var(--nav-h, 76px)) + var(--etapes) * 62vh);
+  height: calc((100svh - var(--nav-h, 76px)) + var(--etapes) * 62svh);
+}
+
+.carte--pin {
+  --haut: calc(var(--nav-h, 76px) + var(--space-md));
+  position: sticky;
+  top: var(--haut);
+  height: calc(100vh - var(--haut) - var(--space-md));
+  height: calc(100svh - var(--haut) - var(--space-md));
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--space-2xl);
+  row-gap: var(--space-md);
+  align-items: stretch;
+}
+
+/* ---- Onglets ---- */
+.carte--pin .tabs { grid-column: 1 / -1; position: static; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.carte--pin .tabs button { min-height: 44px; padding: 0 var(--space-lg); font-size: var(--text-md); }
+
+/* ---- La scène des sièges ---- */
+.scene-sieges {
+  --cuir: oklch(72% 0.05 72); --cuir-hi: oklch(84% 0.04 78); --cuir-lo: oklch(58% 0.05 66);
+  --sable: oklch(80% 0.07 82);
+  --noir: oklch(30% 0.035 50); --noir-hi: oklch(43% 0.035 52); --noir-lo: oklch(19% 0.03 48);
+  --chrome: oklch(84% 0.012 80); --chrome-hi: oklch(96% 0.008 85); --chrome-lo: oklch(56% 0.02 60);
+  --ceram: oklch(98% 0.01 85); --ceram-lo: oklch(88% 0.02 80);
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  border-radius: 260px 260px 0 0;
+  background: radial-gradient(120% 80% at 50% 28%, var(--color-paper-2), var(--color-paper-3));
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-gold), var(--shadow-card);
+}
+.scene__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* un miroir ovale, comme ceux du salon, derrière les sièges */
+.scene__miroir {
+  position: absolute; left: 50%; top: 7%; width: 56%; height: 70%; translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side at 40% 32%, color-mix(in oklab, var(--color-paper-2) 92%, white), color-mix(in oklab, var(--color-paper-3) 70%, var(--color-gold-2)));
+  box-shadow: 0 0 0 5px var(--color-paper-2), 0 0 0 6px var(--color-gold), 0 18px 40px -24px rgb(60 30 15 / 0.45);
+  opacity: 0.9;
+}
+/* le sol */
+.scene__sol {
+  position: absolute; inset: auto 0 0 0; height: 17%;
+  background:
+    radial-gradient(circle at 18% 40%, oklch(70% 0.03 70 / 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 63% 60%, oklch(55% 0.04 60 / 0.3) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 35%, oklch(75% 0.03 80 / 0.4) 0 3px, transparent 4px),
+    linear-gradient(var(--color-paper-3), color-mix(in oklab, var(--color-paper-3) 70%, var(--color-ink) 12%));
+  background-size: 120px 40px, 90px 36px, 150px 44px, 100% 100%;
+  border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-gold) 70%, transparent);
+}
+
+.siege {
+  position: absolute; left: 50%; bottom: 6%;
+  height: 86%; aspect-ratio: 400 / 440; margin: 0;
+  pointer-events: none; will-change: transform, opacity;
+  --a: 1;
+}
+.siege svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* les animations propres à chaque siège, pilotées par --a (0 = hors champ, 1 = au centre) */
+.siege .leve { transform: translateY(calc(var(--a) * var(--lift, -14px))); }
+.siege .dossier { transform-box: view-box; transform-origin: 170px 272px; transform: rotate(calc(var(--a) * 54deg)); }
+.siege .jambes { transform-box: view-box; transform-origin: 40px 284px; transform: rotate(calc(var(--a) * 32deg)); }
+.siege .rehausseur { transform: translateY(calc((1 - var(--a)) * -60px)); opacity: var(--a); }
+.siege .goutte, .siege .vapeur { opacity: 0; }
+.siege .brosse { transform-box: fill-box; transform-origin: 0% 100%; }
+.siege .pompe { transform-box: fill-box; }
+
+.siege.is-on .goutte { animation: goutte 1.6s ease-in infinite; }
+.siege.is-on .g2 { animation-delay: .8s; }
+.siege.is-on .vapeur { animation: vapeur 3.2s ease-in-out infinite; }
+.siege.is-on .v2 { animation-delay: 1.4s; }
+.siege.is-on .brosse { animation: melange 1.8s ease-in-out infinite alternate; }
+.siege.is-on .pompe { animation: pompe 3.4s ease-in-out 0.9s infinite; }
+
+@keyframes goutte { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .95; } 85% { opacity: .95; transform: translateY(46px); } 100% { opacity: 0; transform: translateY(52px); } }
+@keyframes vapeur { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .55; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes melange { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes pompe { 0%, 100% { transform: translateY(0); } 18% { transform: translateY(-9px); } 30% { transform: translateY(-3px); } 46% { transform: translateY(-11px); } 62% { transform: translateY(0); } }
+
+/* légende : numéro + nom du siège */
+.scene__legende {
+  position: absolute; inset: auto 0 calc(17% / 2 - 0.7em) 0; display: grid; justify-items: center; gap: 2px;
+  pointer-events: none; text-align: center;
+}
+.scene__num { font: 600 var(--text-xs)/1 var(--font-outlier); letter-spacing: 0.12em; color: var(--color-muted); }
+.scene__num b { font: 400 var(--text-md)/1 var(--font-display); color: var(--color-ink); letter-spacing: 0; }
+.scene__noms { display: grid; }
+.scene__noms span {
+  grid-area: 1 / 1; font: 400 var(--text-sm)/1.2 var(--font-display); letter-spacing: 0.04em; color: var(--color-ink-2);
+  opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
+}
+.scene__noms span.is-on { opacity: 1; transform: none; }
+
+/* ---- Les prix ---- */
+.carte--pin .well { align-self: stretch; display: grid; grid-template-rows: minmax(min-content, 1fr) auto; align-content: start; padding: var(--space-lg) var(--space-xl); }
+.carte--pin .rows li { padding-block: var(--space-sm); }
+.carte--pin .well .carte__foot { grid-area: 2 / 1; align-self: end; margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-gold); }
+.carte--pin .panel {
+  grid-area: 1 / 1; display: block;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s var(--ease-out), visibility 0s linear .25s;
+}
+.carte--pin .panel[hidden] { display: block; }
+.carte--pin .panel.is-active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s var(--ease-out); }
+.carte--pin .panel h3 { max-width: none; transform: translateX(-14px); opacity: 0; transition: transform .5s var(--ease-out), opacity .5s var(--ease-out); }
+.carte--pin .panel.is-active h3 { transform: none; opacity: 1; transition-delay: .1s; }
+.carte--pin .rows li { opacity: 0; transform: translateX(22px); transition: opacity .2s ease, transform .2s ease; }
+.carte--pin .panel.is-active .rows li {
+  opacity: 1; transform: none;
+  transition: opacity .55s var(--ease-out) calc(.2s + var(--i, 0) * 80ms), transform .55s var(--ease-out) calc(.2s + var(--i, 0) * 80ms);
+}
+
+.carte-pin + .carte__foot { margin-top: var(--space-md); }
+
+/* ---- Téléphone et petites tablettes ---- */
+@media (max-width: 60rem) {
+  .carte--pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(110px, 1fr) auto; row-gap: var(--space-sm); }
+  .carte--pin .tabs { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: none; padding-bottom: 0; scrollbar-width: none; }
+  .carte--pin .tabs::-webkit-scrollbar { display: none; }
+  .carte--pin .tabs button { flex: none; min-height: 40px; padding: 0 var(--space-md); font-size: 0.95rem; }
+
+  .scene-sieges { border-radius: 120px 120px 0 0; box-shadow: inset 0 0 0 var(--rule-hair) var(--color-gold); }
+  .scene__miroir { width: 62%; height: 74%; top: 6%; }
+  .siege { height: 90%; bottom: 11%; }
+  .scene__legende { bottom: 3px; }
+  .scene__num { display: none; }
+  .scene__sol { height: 17%; }
+
+  .carte--pin .well { padding: var(--space-md) var(--space-md) var(--space-sm); outline-offset: -5px; box-shadow: 6px 6px 0 var(--color-paper-3); }
+  .carte--pin .panel h3 { margin-bottom: var(--space-xs); padding-bottom: var(--space-xs); font-size: 1.2rem; }
+  .carte--pin .rows li { padding-block: 7px; gap: var(--space-sm); }
+  .carte--pin .rows .svc { font-size: 0.95rem; line-height: 1.25; }
+  .carte--pin .rows .svc small { display: inline; margin-left: 0.4em; font-size: 0.75rem; }
+  .carte--pin .rows .eur { font-size: 1.15rem; }
+}
+
+/* écrans de téléphone peu hauts : on resserre les prix pour laisser de la place au siège */
+@media (max-height: 740px) and (max-width: 60rem) {
+  .carte--pin { row-gap: 6px; }
+  .carte--pin .tabs button { min-height: 36px; }
+  .carte--pin .well { padding: var(--space-sm) var(--space-md) 6px; }
+  .carte--pin .panel h3 { font-size: 1.05rem; margin-bottom: 4px; padding-bottom: 4px; }
+  .carte--pin .rows li { padding-block: 4px; }
+  .carte--pin .rows .svc { font-size: 0.9rem; }
+  .carte--pin .rows .eur { font-size: 1.05rem; }
+}
+
+/* ---- La carte se resserre toute seule quand la fenêtre est basse (niveau choisi par carte.js) ---- */
+@media (min-width: 60.01rem) {
+  .carte--pin[data-serre="1"] .well { padding: var(--space-md) var(--space-lg); }
+  .carte--pin[data-serre="1"] .panel h3 { margin-bottom: var(--space-xs); padding-bottom: var(--space-xs); }
+  .carte--pin[data-serre="1"] .rows li { padding-block: 8px; }
+
+  .carte--pin[data-serre="2"] .well { padding: var(--space-sm) var(--space-lg); }
+  .carte--pin[data-serre="2"] .panel h3 { margin-bottom: 6px; padding-bottom: 6px; font-size: 1.4rem; }
+  .carte--pin[data-serre="2"] .rows li { padding-block: 5px; }
+  .carte--pin[data-serre="2"] .rows .svc { font-size: 1.05rem; }
+  .carte--pin[data-serre="2"] .rows .svc small { display: inline; margin-left: 0.5em; }
+  .carte--pin[data-serre="2"] .rows .eur { font-size: 1.3rem; }
+  .carte--pin[data-serre="2"] .carte__foot { margin-top: var(--space-xs); padding-top: var(--space-xs); }
+
+  .carte--pin[data-serre="3"] { row-gap: 6px; }
+  .carte--pin[data-serre="3"] .tabs button { min-height: 38px; }
+  .carte--pin[data-serre="3"] .well { padding: 10px var(--space-md); }
+  .carte--pin[data-serre="3"] .panel h3 { margin-bottom: 4px; padding-bottom: 4px; font-size: 1.2rem; }
+  .carte--pin[data-serre="3"] .rows li { padding-block: 3px; }
+  .carte--pin[data-serre="3"] .rows .svc { font-size: 0.95rem; }
+  .carte--pin[data-serre="3"] .rows .svc small { display: inline; margin-left: 0.5em; }
+  .carte--pin[data-serre="3"] .rows .eur { font-size: 1.15rem; }
+  .carte--pin[data-serre="3"] .carte__foot { margin-top: 4px; padding-top: 6px; gap: var(--space-sm); }
+  .carte--pin[data-serre="3"] .carte__foot p { font-size: 0.8rem; }
+}
+@media (max-width: 60rem) {
+  .carte--pin[data-serre="1"] .rows li { padding-block: 4px; }
+  .carte--pin[data-serre="1"] .rows .svc { font-size: 0.9rem; }
+  .carte--pin[data-serre="2"] .well { padding: 8px 12px 4px; }
+  .carte--pin[data-serre="2"] .rows li { padding-block: 3px; }
+  .carte--pin[data-serre="2"] .rows .svc { font-size: 0.88rem; }
+  .carte--pin[data-serre="2"] .rows .eur { font-size: 1rem; }
+  .carte--pin[data-serre="2"] .panel h3 { font-size: 1rem; margin-bottom: 3px; padding-bottom: 3px; }
+  .carte--pin[data-serre="3"] { row-gap: 4px; }
+  .carte--pin[data-serre="3"] .tabs button { min-height: 34px; font-size: 0.88rem; }
+  .carte--pin[data-serre="3"] .rows li { padding-block: 2px; }
+  .carte--pin[data-serre="3"] .rows .svc { font-size: 0.82rem; }
+  .carte--pin[data-serre="3"] .rows .svc small { font-size: 0.68rem; }
+  .carte--pin[data-serre="3"] .rows .eur { font-size: 0.95rem; }
+}
+
+/* dernier recours : fenêtre trop petite pour figer la section */
+.carte-pin.carte-libre { height: auto; }
+.carte-pin.carte-libre .carte--pin { position: static; height: auto; grid-template-rows: auto auto; }
+.carte-pin.carte-libre .scene-sieges { min-height: 420px; }
+@media (max-width: 60rem) {
+  .carte-pin.carte-libre .carte--pin { grid-template-rows: auto 260px auto; }
+  .carte-pin.carte-libre .scene-sieges { min-height: 0; }
+}
