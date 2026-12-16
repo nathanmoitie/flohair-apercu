@@ -1,0 +1,59 @@
+/* Les couleurs viennent de tokens.css, comme le reste du site */
+.coupe {
+  --pan: var(--color-paper-2);
+  --fond: var(--color-ink);
+  --trait: var(--color-ink);
+  --or: var(--color-gold, #c89b52);
+  height: 380vh; /* plus grand = animation plus lente */
+}
+.coupe__ecran { position: sticky; top: var(--nav-h, 0px); height: calc(100vh - var(--nav-h, 0px)); height: calc(100svh - var(--nav-h, 0px)); overflow: hidden; background: var(--fond); }
+.feuille { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fente { stroke: var(--trait); stroke-width: 2.5; stroke-linecap: round; }
+.ciseaux { position: absolute; filter: drop-shadow(4px 7px 5px rgb(0 0 0 / 0.28)); z-index: 3; }
+
+/* Photos du salon, présentées comme dans un magazine */
+.cadre { position: absolute; margin: 0; padding: 8px; background: var(--color-paper-2); border: 1px solid var(--color-gold, #c89b52); box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.35); }
+.cadre img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(0.28) saturate(0.94) brightness(0.96); }
+.cadre figcaption { padding: 8px 2px 0; font: 400 0.95rem/1.2 var(--font-display); letter-spacing: 0.04em; color: var(--trait); }
+.cadre--1 { width: min(21vw, 300px, 34vh); left: 5%; top: 7%; }
+.cadre--2 { width: min(17vw, 250px, 28vh); left: 9%; bottom: 7%; }
+.cadre--3 { width: min(19vw, 280px, 31vh); right: 6%; top: 12%; }
+.cadre--4 { width: min(20vw, 290px, 30vh); right: 9%; bottom: 7%; }
+
+/* La scène après la coupe */
+.scene { position: absolute; inset: 0; overflow: hidden; color: var(--pan); background:
+  radial-gradient(ellipse 70% 55% at 50% 38%, color-mix(in oklab, var(--fond) 72%, #8a4b22) 0%, var(--fond) 55%, color-mix(in oklab, var(--fond) 55%, black) 100%); }
+.etincelle { position: absolute; border-radius: 50%; background: var(--or); box-shadow: 0 0 8px 1px var(--or); opacity: 0.2; animation: scintille 3.6s ease-in-out infinite; }
+@keyframes scintille { 0%, 100% { opacity: 0.12; transform: scale(0.7); } 50% { opacity: 0.85; transform: scale(1.2); } }
+
+.scene__tete { position: absolute; left: 50%; width: max-content; max-width: 94vw; text-align: center; z-index: 2; }
+.scene__tete h2 { max-width: none; margin: 0; font: 400 clamp(2.6rem, 8vw, 6.4rem)/1.02 var(--font-display); color: var(--pan); text-shadow: 0 4px 30px rgb(0 0 0 / 0.35); }
+.scene__tete h2 span { display: inline-block; margin-inline: 0.13em; }
+.scene__tete p { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: 130vw; margin-top: 0.5em; font: 500 clamp(1.4rem, 3.2vw, 2.1rem)/1.35 var(--font-body); letter-spacing: 0.04em; color: var(--or); }
+
+.arches { position: absolute; left: 0; display: flex; align-items: flex-end; z-index: 1; will-change: transform; }
+.arche { position: relative; flex: none; margin: 0; overflow: hidden; outline: 1px solid var(--or); outline-offset: 7px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6); background: var(--color-paper-3); }
+.arche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) saturate(0.95); }
+
+.regle { position: absolute; left: 50%; bottom: calc(clamp(5.2rem, 14vh, 8rem)); height: 1px; translate: -50% 0; background: linear-gradient(90deg, transparent, var(--or), transparent); }
+.bas { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(5rem, 14vh, 8rem); display: grid; place-items: center; z-index: 2; }
+.bas > * { grid-area: 1 / 1; }
+.fait { display: grid; gap: 0.2rem; margin: 0; text-align: center; max-width: 90vw; }
+.fait strong { font: 400 clamp(1.4rem, 3.4vw, 2.2rem)/1.1 var(--font-display); color: var(--pan); }
+.fait span { font: 400 clamp(0.9rem, 1.7vw, 1.1rem)/1.4 var(--font-body); color: color-mix(in oklab, var(--pan) 78%, transparent); }
+.final { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.6rem; }
+.cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.6rem; border-radius: 999px; background: var(--pan); color: var(--color-ink); font: 600 1rem/1 var(--font-body); text-decoration: none; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6); transition: background-color 0.2s, transform 0.2s; }
+.cta:hover { background: #fff; transform: translateY(-2px); }
+.cta:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.preuve { font: 400 0.95rem/1.2 var(--font-body); color: color-mix(in oklab, var(--pan) 85%, transparent); }
+.preuve b { font: 400 1.5rem/1 var(--font-display); color: var(--or); margin-right: 0.3rem; }
+
+@media (max-width: 640px) {
+  .cadre { padding: 4px; }
+  .cadre figcaption { padding-top: 4px; font-size: 0.7rem; }
+  .cadre--1 { width: 26vw; left: 3%; top: 4%; }
+  .cadre--2 { width: 26vw; left: 3%; bottom: 4%; }
+  .cadre--3 { width: 26vw; right: 3%; top: 4%; }
+  .cadre--4 { width: 26vw; right: 3%; bottom: 4%; }
+  .arche { outline-offset: 5px; }
+}

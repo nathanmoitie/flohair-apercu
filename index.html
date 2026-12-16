@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flo Hair Artist, salon de coiffure à Enghien</title>
+<meta name="description" content="Salon de coiffure de Floriane Ghem, rue de Bruxelles 11 à Enghien : coupe, couleur, soins. Réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ciseaux.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="#top" aria-label="Flo Hair Artist, accueil">
+      <img src="img/logo.jpg" width="320" height="320" alt="">
+      <span>Flo Hair Artist</span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__hide" href="#carte">La carte</a>
+      <a class="nav__hide" href="#avis">Avis</a>
+      <a class="nav__hide" href="#infos">Venir</a>
+      <a class="nav__tel" href="tel:+32471273664">0471 27 36 64</a>
+      <a class="btn btn--line" href="https://salonkee.be/salon/flo-hair-artist?lang=fr">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Un moment pour soi, à Enghien.</h1>
+        <p class="lead">Coupe, couleur et soins chez Floriane, rue de Bruxelles 11.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://salonkee.be/salon/flo-hair-artist?lang=fr">Prendre rendez-vous</a>
+          <a class="link" href="#carte">Voir les prix</a>
+        </div>
+        <div class="proof">
+          <span class="proof__n">5/5</span>
+          <p>sur 35 avis vérifiés Salonkee</p>
+        </div>
+      </div>
+      <figure class="photo">
+        <div class="photo__frame" data-slot="hero" data-alt="Les fauteuils et les miroirs ovales du salon">
+          <img src="img/salon-2.jpg" width="1430" height="1100" alt="Deux fauteuils beiges face aux miroirs ovales éclairés du salon" fetchpriority="high" style="object-position: 50% 60%">
+        </div>
+        <figcaption>Le salon, rue de Bruxelles 11</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div id="coupe"></div>
+
+  <section class="section" id="carte" aria-labelledby="carte-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="carte-h">La carte, prix affichés.</h2>
+        <p class="lead">Choisissez votre prestation, réservez le créneau en ligne.</p>
+      </div>
+      <div class="carte" data-switch>
+        <div class="tabs" role="tablist" aria-label="Prestations">
+          <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Coupe et brushing</button>
+          <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Couleur et mèches</button>
+          <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Soins et chignon</button>
+          <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Hommes</button>
+          <button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Enfants et étudiants</button>
+        </div>
+        <div class="well">
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+            <h3>Coupe et brushing</h3>
+            <ul class="rows">
+              <li><span class="svc">Brushing</span><span class="eur">34 €</span></li>
+              <li><span class="svc">Brushing Star/Wavy</span><span class="eur">41 €</span></li>
+              <li><span class="svc">Coupe brushing</span><span class="eur">55 €</span></li>
+              <li><span class="svc">Coupe brushing Star/Wavy</span><span class="eur">62 €</span></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+            <h3>Couleur et mèches</h3>
+            <ul class="rows">
+              <li><span class="svc">Coloration racine</span><span class="eur">43 €</span></li>
+              <li><span class="svc">Shading</span><span class="eur">29 €</span></li>
+              <li><span class="svc">Coulage</span><span class="eur">21 €</span></li>
+              <li><span class="svc">Balayage <small>selon longueur</small></span><span class="eur">dès 44 €</span></li>
+              <li><span class="svc">Mèches alu <small>selon longueur</small></span><span class="eur">dès 64 €</span></li>
+              <li><span class="svc">Décoloration <small>selon longueur</small></span><span class="eur">dès 50 €</span></li>
+              <li><span class="svc">Ombré</span><span class="eur">dès 200 €</span></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+            <h3>Soins et chignon</h3>
+            <ul class="rows">
+              <li><span class="svc">Soin Botox</span><span class="eur">dès 40 €</span></li>
+              <li><span class="svc">Soin métal detox</span><span class="eur">dès 15 €</span></li>
+              <li><span class="svc">Chignon</span><span class="eur">50 €</span></li>
+              <li><span class="svc">Extensions</span><span class="eur">dès 100 €</span></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+            <h3>Hommes</h3>
+            <ul class="rows">
+              <li><span class="svc">Coupe homme</span><span class="eur">24 €</span></li>
+              <li><span class="svc">Barbe</span><span class="eur">10 €</span></li>
+              <li><span class="svc">Lotion</span><span class="eur">6 €</span></li>
+              <li><span class="svc">Forfait coupe, barbe et lotion</span><span class="eur">35 €</span></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+            <h3>Enfants et étudiants</h3>
+            <ul class="rows">
+              <li><span class="svc">Coupe enfant <small>moins de 10 ans</small></span><span class="eur">16 €</span></li>
+              <li><span class="svc">Shampoing, coupe, séchage <small>moins de 10 ans</small></span><span class="eur">20 €</span></li>
+              <li><span class="svc">Shampoing, coupe, séchage <small>étudiant</small></span><span class="eur">32 €</span></li>
+            </ul>
+          </div>
+          <div class="carte__foot">
+            <p>Pas de créneau qui vous convient ? Floriane répond au 0471 27 36 64.</p>
+            <a class="link" href="https://salonkee.be/salon/flo-hair-artist?lang=fr">Choisir un créneau</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--l" aria-labelledby="bac-h">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="bac-h">Le shampoing se prend allongé.</h2>
+        <p class="lead">Un cocon lumineux où le rendez-vous devient une pause.</p>
+        <dl class="facts">
+          <div><dt>Fauteuil massant</dt><dd>Au bac, pendant le shampoing.</dd></div>
+          <div><dt>Serviette chaude</dt><dd>Le petit plus cité dans les avis.</dd></div>
+          <div><dt>Le temps du conseil</dt><dd>On parle de vos cheveux avant de couper.</dd></div>
+        </dl>
+      </div>
+      <figure class="photo">
+        <div class="photo__frame" data-slot="bac" data-alt="Le bac à shampoing avec son fauteuil massant">
+          <img src="img/salon-3.jpg" width="1430" height="1100" alt="Le bac à shampoing et son fauteuil allongé" loading="lazy" style="object-position: 55% 60%">
+        </div>
+        <figcaption>Le bac et son fauteuil massant</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section--l" id="avis" aria-labelledby="avis-h">
+    <div class="container">
+      <h2 id="avis-h" class="visually-hidden">Avis des clientes et clients</h2>
+      <figure class="quote">
+        <blockquote>“Elle a tout de suite compris ce que je souhaitais et le résultat est superbe.”</blockquote>
+        <figcaption>Catherine, avis vérifié Salonkee, 19 novembre 2026</figcaption>
+      </figure>
+      <div class="voices">
+        <figure>
+          <blockquote>“Petit bonus pour le fauteuil massant lors du shampoing et la serviette chaude.”</blockquote>
+          <figcaption>Yanis, 20 novembre 2026</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Floriane est d’excellents conseils et on ressort de là toujours ravie du résultat.”</blockquote>
+          <figcaption>Inès, 20 novembre 2026</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Vous pouvez y aller les yeux fermés.”</blockquote>
+          <figcaption>Estelle, 4 décembre 2026</figcaption>
+        </figure>
+      </div>
+      <p class="score"><strong>5 sur 5</strong> <span>sur 35 avis vérifiés Salonkee.</span></p>
+    </div>
+  </section>
+
+  <section class="section--l" aria-labelledby="flo-h">
+    <div class="container split split--wide">
+      <div class="split__text">
+        <h2 id="flo-h">Floriane vous coiffe.</h2>
+        <p>Floriane Ghem soigne chaque détail pour révéler un style qui vous ressemble.</p>
+        <a class="link" href="https://www.instagram.com/flohairartist/">Ses réalisations sur Instagram</a>
+      </div>
+      <figure class="photo">
+        <div class="photo__frame" data-slot="atelier" data-alt="Les postes de coiffage du salon">
+          <img src="img/salon-4.jpg" width="1430" height="1100" alt="Les postes de coiffage, miroirs ovales et fauteuils beiges" loading="lazy" style="object-position: 50% 55%">
+        </div>
+        <figcaption>Deux postes, un seul rendez-vous à la fois</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="infos" aria-labelledby="infos-h">
+    <div class="container visit">
+      <div class="visit__lead">
+        <h2 id="infos-h">Rue de Bruxelles 11, Enghien.</h2>
+        <p>Réservation en ligne à toute heure, ou par téléphone.</p>
+        <div class="band__actions">
+          <a class="btn" href="https://salonkee.be/salon/flo-hair-artist?lang=fr">Réserver sur Salonkee</a>
+          <a class="link" href="tel:+32471273664">0471 27 36 64</a>
+        </div>
+      </div>
+      <div>
+        <table class="hours">
+          <caption class="visually-hidden">Horaires d’ouverture</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Lundi</th><td>9 h à 17 h</td></tr>
+            <tr data-day="2"><th scope="row">Mardi</th><td>Fermé</td></tr>
+            <tr data-day="3"><th scope="row">Mercredi</th><td>9 h à 17 h</td></tr>
+            <tr data-day="4"><th scope="row">Jeudi</th><td>9 h à 17 h</td></tr>
+            <tr data-day="5"><th scope="row">Vendredi</th><td>9 h à 17 h</td></tr>
+            <tr data-day="6"><th scope="row">Samedi</th><td>9 h à 17 h</td></tr>
+            <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+          </tbody>
+        </table>
+        <div class="notes">
+          <div>
+            <h3>Se garer</h3>
+            <p>Place Pierre Delannoy et rue d’Hérinnes (disque 2 h), petit parc gratuit.</p>
+          </div>
+          <div>
+            <h3>Payer</h3>
+            <p>Payconiq, QR code ou espèces, pas de Bancontact. Mercredi, jour de marché : venez en avance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container colophon">
+    <img src="img/logo.jpg" width="320" height="320" alt="Logo Flo Hair Artist">
+    <p>Flo Hair Artist, salon de coiffure de Floriane Ghem, rue de Bruxelles 11, 7850 Enghien. Téléphone <a href="tel:+32471273664">+32 471 27 36 64</a>. <a href="https://www.instagram.com/flohairartist/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61594624335176">Facebook</a>, <a href="https://salonkee.be/salon/flo-hair-artist?lang=fr">Salonkee</a>.
+      <small data-credits>TVA BE1034098291. Photographies : le salon Flo Hair Artist.</small>
+    </p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('[data-switch]');
+  if (root) {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const show = (t, focus) => {
+      tabs.forEach((b) => {
+        const on = b === t;
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!k) return;
+        e.preventDefault();
+        show(tabs[(i + k + tabs.length) % tabs.length], true);
+      });
+    });
+    show(tabs[0]);
+  }
+  const today = document.querySelector(`.hours tr[data-day="${new Date().getDay()}"]`);
+  if (today) today.classList.add('is-today');
+})();
+</script>
+<script src="editor.js" defer></script>
+<script src="ciseaux.js" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Flo Hair Artist editor: loaded only with ?edit in the address. Uses the page tokens. */
+:root { --ed-ring: var(--color-focus); --ed-panel: var(--color-paper-2); --ed-ink: var(--color-ink); --ed-rule: var(--color-rule); }
+
+body.is-editing { padding-bottom: 88px; }
+.is-editing [data-ed-text] { cursor: text; outline: 1px dashed transparent; outline-offset: 4px; transition: outline-color var(--dur-short) var(--ease-out); }
+.is-editing [data-ed-text]:hover { outline-color: color-mix(in oklab, var(--ed-ring) 55%, transparent); }
+.is-editing [data-ed-text]:focus { outline: 2px solid var(--ed-ring); outline-offset: 4px; }
+.is-editing a[data-ed-link], .is-editing img[data-ed-img] { cursor: pointer; }
+.is-editing a[data-ed-link]:hover, .is-editing img[data-ed-img]:hover { outline: 2px solid var(--ed-ring); outline-offset: 2px; }
+.is-editing .ed-selected { outline: 3px solid var(--ed-ring) !important; outline-offset: 3px; }
+.is-editing [data-slot] > img { z-index: 1; }
+
+.ed-bar { position: fixed; inset: auto 0 0 0; z-index: var(--z-modal); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--ed-ink); color: var(--color-on-ink, var(--color-paper)); font: 500 var(--text-sm)/1.3 var(--font-body); }
+.ed-bar strong { font: 400 var(--text-lg)/1 var(--font-display); margin-right: var(--space-sm); }
+.ed-bar .ed-status { flex: 1 1 12rem; min-width: 0; color: var(--color-on-ink-2, var(--color-paper-3)); }
+.ed-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--ed-ink); font: 600 var(--text-sm)/1 var(--font-outlier); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.ed-btn:hover { background: var(--color-gold-2); }
+.ed-btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.ed-btn--ghost:hover { background: color-mix(in oklab, var(--color-paper) 15%, transparent); }
+.ed-btn--danger { background: transparent; color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
+.ed-btn:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.ed-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ed-panel { position: fixed; top: calc(var(--nav-h, 76px) + var(--space-md)); right: var(--space-md); z-index: var(--z-modal); width: min(24rem, calc(100% - var(--space-md) * 2)); max-height: calc(100dvh - var(--nav-h, 76px) - var(--ed-bar-h, 88px) - var(--space-xl)); overflow-y: auto; display: grid; gap: var(--space-md); padding: var(--space-lg); background: var(--ed-panel); color: var(--ed-ink); border: var(--rule-bar) solid var(--ed-ink); box-shadow: var(--shadow-card); font: 400 var(--text-md)/1.4 var(--font-body); }
+.ed-panel h2 { font-size: var(--text-xl); max-width: none; }
+.ed-panel label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.ed-panel input[type="text"], .ed-panel input[type="url"], .ed-panel textarea { min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--ed-ink); border-radius: 0; background: var(--color-paper); color: var(--ed-ink); font-size: var(--text-md); }
+.ed-panel input:focus-visible, .ed-panel textarea:focus-visible { outline: 2px solid var(--ed-ring); outline-offset: -2px; }
+.ed-panel input[type="range"] { width: 100%; accent-color: var(--color-accent); }
+.ed-panel input[type="range"]:focus-visible { outline: 2px solid var(--ed-ring); outline-offset: 2px; }
+.ed-panel .ed-check { display: flex; align-items: center; gap: var(--space-xs); }
+.ed-panel .ed-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.ed-panel .ed-help { font-size: var(--text-sm); color: var(--color-muted); }
+.ed-preview { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--ed-rule); }
+
+@media (max-width: 40rem) {
+  .ed-panel { top: auto; bottom: calc(var(--ed-bar-h, 88px) + var(--space-sm)); max-height: 60dvh; }
+}
