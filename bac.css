@@ -1,0 +1,77 @@
+/* bac.css — parcours « Le shampoing se prend allongé » (actif seulement si bac.js a démarré) */
+#bac.bac-actif { --s: 1; --ox: 50%; --oy: 50%; }
+#bac[data-etape="1"] { --s: 1.35; --ox: 70%; --oy: 76%; }
+#bac[data-etape="2"] { --s: 1.9;  --ox: 10%; --oy: 0%; }
+#bac[data-etape="3"] { --s: 1.8;  --ox: 12%; --oy: 20%; }
+
+/* ---- bureau : photo collante à droite, atouts qui défilent à gauche ---- */
+#bac.bac-actif .split { align-items: start; }
+#bac.bac-actif .split > .photo { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); align-self: start; }
+#bac.bac-actif .photo__frame {
+  min-height: 0; aspect-ratio: 13 / 10;
+  width: min(100%, calc((100svh - var(--nav-h) - 9rem) * 1.3));
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55), 0 0 0 var(--rule-hair) color-mix(in oklab, var(--color-gold) 60%, transparent);
+}
+#bac.bac-actif .photo__frame > img,
+#bac.bac-actif .bac__fx {
+  transform-origin: var(--ox) var(--oy); transform: scale(var(--s));
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.2, 1), transform-origin 1.2s cubic-bezier(0.65, 0, 0.2, 1);
+}
+#bac.bac-actif .photo__frame > img { width: 100%; height: 100%; object-fit: cover; }
+
+#bac.bac-actif .facts { margin-top: var(--space-xl); counter-reset: fait; padding-bottom: 28svh; }
+#bac.bac-actif .facts > div {
+  counter-increment: fait; align-content: center; gap: var(--space-xs);
+  min-height: 34svh; padding-block: var(--space-xl);
+  opacity: 0.42; transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+}
+#bac.bac-actif .facts > div::before {
+  content: counter(fait, decimal-leading-zero) " / 03"; font: 600 0.8125rem/1 var(--font-outlier); letter-spacing: 0.1em; color: var(--color-gold);
+}
+#bac.bac-actif .facts > div.est-actif { opacity: 1; translate: 8px 0; }
+#bac.bac-actif .facts > div.est-actif dt { color: var(--color-gold-2); }
+#bac.bac-actif .facts dt { font-size: var(--text-2xl); transition: color 0.5s var(--ease-out); }
+#bac.bac-actif .facts dd { font-size: var(--text-lead); max-width: 28ch; }
+
+/* ---- effets sur la photo (coordonnées en % de l'image) ---- */
+.bac__fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.bac__onde, .bac__chaleur, .bac__repere { opacity: 0; transition: opacity 0.6s var(--ease-out); }
+/* 1. ondes de massage sur le dossier */
+.bac__onde { position: absolute; left: 42%; top: 70%; width: 16%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid var(--color-gold-2); }
+#bac[data-etape="1"] .bac__onde { opacity: 1; animation: bac-onde 2.7s ease-out infinite; animation-delay: var(--d); }
+@keyframes bac-onde { from { scale: 0.25; opacity: 0.9; } to { scale: 2.6; opacity: 0; } }
+/* 2. chaleur douce sur les serviettes */
+.bac__chaleur { position: absolute; left: 0; top: -4%; width: 40%; height: 22%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 75%, transparent), transparent); mix-blend-mode: screen; }
+#bac[data-etape="2"] .bac__chaleur { opacity: 1; animation: bac-chaleur 2.6s ease-in-out infinite alternate; }
+@keyframes bac-chaleur { from { scale: 0.9; opacity: 0.55; } to { scale: 1.15; opacity: 1; } }
+/* 3. un repère doré se dessine autour des produits */
+.bac__repere { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bac__repere rect { fill: none; stroke: var(--color-gold-2); stroke-width: 0.5; vector-effect: non-scaling-stroke; stroke-width: 2px; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#bac[data-etape="3"] .bac__repere { opacity: 1; }
+#bac[data-etape="3"] .bac__repere rect { animation: bac-trace 1.4s 0.5s cubic-bezier(0.65, 0, 0.2, 1) forwards; }
+@keyframes bac-trace { to { stroke-dashoffset: 0; } }
+
+/* puce : rappel de l'atout affiché */
+.bac__puce { position: absolute; left: 14px; bottom: 14px; z-index: 3; padding: 8px 14px; border-radius: var(--radius-pill);
+  font: 600 0.8125rem/1 var(--font-outlier); letter-spacing: 0.06em; white-space: pre; color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-paper-2) 92%, transparent); box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  opacity: 0; translate: 0 8px; transition: opacity 0.4s var(--ease-out), translate 0.5s var(--ease-out); }
+.bac__puce.visible { opacity: 1; translate: 0 0; }
+
+/* ---- téléphone et tablette : photo collée en haut, atouts qui passent dessous ---- */
+@media (max-width: 60rem) {
+  #bac.bac-actif .split { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-lg); }
+  #bac.bac-actif .split__text { display: contents; }
+  #bac.bac-actif .split__text > h2 { order: 1; }
+  #bac.bac-actif .split__text > .lead { order: 2; }
+  #bac.bac-actif .split > .photo { order: 3; align-self: stretch; position: sticky; top: calc(var(--nav-h) + var(--space-xs)); z-index: 2; }
+  #bac.bac-actif .photo figcaption { display: none; }
+  #bac.bac-actif .photo__frame { width: 100%; }
+  #bac.bac-actif .facts { order: 4; margin-top: 0; padding-bottom: 12svh; }
+  #bac.bac-actif .facts > div { min-height: 30svh; padding-block: var(--space-lg); }
+  #bac.bac-actif .facts dt { font-size: var(--text-xl); }
+  #bac.bac-actif .facts dd { font-size: var(--text-md); max-width: none; }
+  #bac.bac-actif .facts > div.est-actif { translate: 0 0; }
+}
