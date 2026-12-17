@@ -1,0 +1,78 @@
+/* avis.css — scène des avis qui défilent. Actif seulement si avis.js a construit .avis */
+.avis-actif .avis-source { display: none; }
+
+.avis { position: relative; display: grid; gap: var(--space-2xl); padding-block: var(--space-2xl) 0; }
+.avis__guillemet {
+  position: absolute; top: -0.3em; left: -0.08em; z-index: 0; pointer-events: none; user-select: none;
+  font: 400 clamp(9rem, 22vw, 18rem)/1 var(--font-display); color: var(--color-gold-2); opacity: 0.45;
+}
+.avis__pile { position: relative; z-index: 1; display: grid; max-width: 62rem; }
+.avis__slide {
+  grid-area: 1 / 1; margin: 0; display: grid; gap: var(--space-lg); align-content: center;
+  visibility: hidden; pointer-events: none;
+}
+.avis__slide.est-actif { visibility: visible; pointer-events: auto; }
+.avis__slide.est-sorti { visibility: visible; }
+
+.avis__etoiles { display: flex; gap: 0.2em; font-size: var(--text-xl); color: var(--color-gold); letter-spacing: 0; }
+.avis__etoile { display: inline-block; opacity: 0; transform: scale(0.4) rotate(-25deg); }
+.avis__slide.est-actif .avis__etoile { animation: avis-etoile 0.6s var(--ease-out) both; animation-delay: calc(var(--k) * 90ms + 120ms); }
+
+.avis__texte { margin: 0; font: 400 clamp(1.75rem, 2.4vw + 1rem, 3.4rem)/1.14 var(--font-display); color: var(--color-ink); text-wrap: balance; }
+.avis__mot { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.avis__mot > span { display: inline-block; transform: translateY(105%); }
+.avis__slide.est-actif .avis__mot > span { animation: avis-mot 0.8s var(--ease-out) both; animation-delay: calc(var(--j) * 55ms + 250ms); }
+.avis__slide.est-sorti .avis__mot > span { animation: avis-sortie 0.45s var(--ease-in) both; animation-delay: calc(var(--j) * 14ms); }
+.avis__slide.est-sorti .avis__etoile { opacity: 1; transform: none; transition: opacity 0.3s; opacity: 0; }
+
+.avis__auteur { display: flex; align-items: center; gap: var(--space-md); opacity: 0; transform: translateY(12px); }
+.avis__slide.est-actif .avis__auteur { animation: avis-auteur 0.7s var(--ease-out) 0.9s both; }
+.avis__slide.est-sorti .avis__auteur { opacity: 0; transition: opacity 0.25s; }
+.avis__initiale {
+  display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%;
+  font: 400 1.25rem/1 var(--font-display); color: var(--color-ink);
+  background: radial-gradient(closest-side at 40% 32%, var(--color-paper-2), var(--color-paper-3));
+  box-shadow: 0 0 0 3px var(--color-paper-2), 0 0 0 4px var(--color-gold);
+}
+.avis__nom { display: grid; gap: 0.1em; }
+.avis__nom strong { font: 600 var(--text-md)/1.2 var(--font-body); color: var(--color-ink); }
+.avis__nom span { font: 600 0.8125rem/1.4 var(--font-outlier); color: var(--color-muted); }
+
+.avis__pied { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--space-lg); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.avis__barres { display: flex; gap: var(--space-xs); flex: 1; max-width: 26rem; }
+.avis__barre { position: relative; flex: 1; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.avis__barre::before { content: ""; position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; background: var(--color-rule); }
+.avis__remplissage { position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; }
+.avis__barre:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.avis__compteur { font: 600 0.8125rem/1 var(--font-outlier); letter-spacing: 0.08em; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.avis__nav { display: flex; gap: var(--space-xs); margin-left: auto; }
+.avis__fleche {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  font: 400 1.1rem/1 var(--font-body); color: var(--color-ink); background: none;
+  border: var(--rule-hair) solid var(--color-gold); transition: background 0.25s, transform 0.25s var(--ease-out);
+}
+.avis__fleche:hover { background: color-mix(in oklab, var(--color-gold-2) 45%, transparent); }
+.avis__fleche:active { transform: scale(0.94); }
+.avis__fleche:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@keyframes avis-mot { from { transform: translateY(105%) rotate(2deg); } to { transform: none; } }
+@keyframes avis-sortie { from { transform: none; } to { transform: translateY(-105%); } }
+@keyframes avis-etoile { from { opacity: 0; transform: scale(0.4) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes avis-auteur { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 60rem) {
+  .avis { gap: var(--space-xl); }
+  .avis__texte { font-size: clamp(1.5rem, 6.2vw, 2.1rem); line-height: 1.18; }
+  .avis__pied { flex-wrap: wrap; gap: var(--space-md); }
+  .avis__barres { flex-basis: 100%; max-width: none; order: 3; }
+  .avis__nav { order: 2; }
+  .avis__compteur { order: 1; }
+  .avis__fleche { width: 3rem; height: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avis__etoile, .avis__mot > span, .avis__auteur { animation: none !important; opacity: 1; transform: none; }
+  .avis__slide:not(.est-actif) { visibility: hidden; }
+  .avis__slide.est-actif { animation: avis-fondu 0.4s both; }
+  @keyframes avis-fondu { from { opacity: 0; } to { opacity: 1; } }
+}
