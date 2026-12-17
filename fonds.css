@@ -1,0 +1,62 @@
+/* fonds.css — un fond propre à chaque section, de la carte à « Floriane vous coiffe »,
+   avec des transitions fondues : chaque section démarre à la couleur de la précédente
+   puis s'éclaircit ou s'assombrit progressivement vers la sienne. */
+:root {
+  --f-sable: color-mix(in oklab, var(--color-paper) 45%, var(--color-paper-3));
+  --f-creme: var(--color-paper-2);
+  --f-miel-haut: color-mix(in oklab, var(--color-gold-2) 50%, var(--color-paper-2));
+  --f-miel-bas: color-mix(in oklab, var(--color-gold-2) 34%, var(--color-paper));
+  --fondu: 9rem;     /* longueur du fondu : reste plus courte que l'espace en haut de chaque section */
+  --fondu-bande: 7rem;
+}
+#carte.section, .section--l.fond-nuit, #avis, .fond-miel { padding-bottom: var(--section-gap-s); }
+
+/* La carte : sable, qui descend doucement du beige de l'accueil */
+#carte.fond-sable {
+  background: linear-gradient(180deg, var(--color-paper) 0, var(--f-sable) 14rem, var(--f-sable) 100%);
+}
+
+/* Le shampoing : sable -> nuit chocolat, lueur dorée derrière la photo */
+.fond-nuit {
+  color: var(--color-on-ink);
+  background:
+    linear-gradient(180deg, var(--f-sable), transparent var(--fondu)),
+    radial-gradient(50% 60% at 78% 52%, color-mix(in oklab, var(--color-gold) 26%, var(--color-ink)), transparent 70%),
+    var(--color-ink);
+}
+.fond-nuit h2, .fond-nuit .facts dt { color: var(--color-on-ink); }
+.fond-nuit .lead, .fond-nuit .facts dd, .fond-nuit p { color: var(--color-on-ink-2); }
+.fond-nuit .facts div { border-top-color: color-mix(in oklab, var(--color-gold) 55%, transparent); }
+.fond-nuit .photo figcaption { color: var(--color-on-ink-2); }
+.fond-nuit .photo__frame > img { outline-color: color-mix(in oklab, var(--color-gold) 45%, transparent); }
+
+/* Les avis : nuit -> crème lumineux */
+#avis.fond-creme {
+  background: linear-gradient(180deg, var(--color-ink), transparent var(--fondu)), var(--f-creme);
+}
+
+/* Floriane : crème -> miel doré */
+.fond-miel {
+  background:
+    linear-gradient(180deg, var(--f-creme), transparent var(--fondu)),
+    linear-gradient(180deg, var(--f-miel-haut), var(--f-miel-bas));
+}
+.fond-miel .photo figcaption { color: var(--color-ink-2); }
+
+/* La bande des infos : miel -> nuit, sans interstice */
+.fond-miel + .band {
+  margin-top: 0;
+  background: linear-gradient(180deg, var(--f-miel-bas), transparent var(--fondu-bande)), var(--color-ink);
+}
+
+@media (max-width: 60rem) {
+  :root { --fondu: 5rem; --fondu-bande: 4.5rem; }
+  #carte.section, .section--l.fond-nuit, #avis, .fond-miel { padding-bottom: var(--section-gap-s); }
+  .section--l.fond-nuit, #avis.fond-creme, .fond-miel { padding-top: var(--space-3xl); }
+  .fond-nuit {
+    background:
+      linear-gradient(180deg, var(--f-sable), transparent var(--fondu)),
+      radial-gradient(90% 40% at 50% 78%, color-mix(in oklab, var(--color-gold) 24%, var(--color-ink)), transparent 70%),
+      var(--color-ink);
+  }
+}
