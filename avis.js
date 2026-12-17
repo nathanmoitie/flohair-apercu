@@ -15,7 +15,7 @@
   if (avis.length < 2) return;
 
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duree = (a) => Math.min(10, Math.max(6, 4 + a.texte.length * 0.065)) * 1000;
+  const duree = (a) => Math.min(4, Math.max(3, 2.6 + a.texte.length * 0.012)) * 1000;
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
 
   /* ---------- construction ---------- */

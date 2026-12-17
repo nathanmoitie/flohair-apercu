@@ -6,8 +6,8 @@
   --f-creme: var(--color-paper-2);
   --f-miel-haut: color-mix(in oklab, var(--color-gold-2) 50%, var(--color-paper-2));
   --f-miel-bas: color-mix(in oklab, var(--color-gold-2) 34%, var(--color-paper));
-  --fondu: 9rem;     /* longueur du fondu : reste plus courte que l'espace en haut de chaque section */
-  --fondu-bande: 7rem;
+  --fondu: 11rem;     /* longueur du fondu : reste plus courte que l'espace en haut de chaque section */
+  --fondu-bande: 7.5rem;
 }
 #carte.section, .section--l.fond-nuit, #avis, .fond-miel { padding-bottom: var(--section-gap-s); }
 
@@ -20,7 +20,7 @@
 .fond-nuit {
   color: var(--color-on-ink);
   background:
-    linear-gradient(180deg, var(--f-sable), transparent var(--fondu)),
+    linear-gradient(180deg, var(--f-sable) calc(var(--fondu) * 0), color-mix(in oklab, var(--f-sable) 96%, transparent) calc(var(--fondu) * 0.12), color-mix(in oklab, var(--f-sable) 86%, transparent) calc(var(--fondu) * 0.25), color-mix(in oklab, var(--f-sable) 68%, transparent) calc(var(--fondu) * 0.4), color-mix(in oklab, var(--f-sable) 46%, transparent) calc(var(--fondu) * 0.55), color-mix(in oklab, var(--f-sable) 26%, transparent) calc(var(--fondu) * 0.7), color-mix(in oklab, var(--f-sable) 9%, transparent) calc(var(--fondu) * 0.85), transparent calc(var(--fondu) * 1)),
     radial-gradient(50% 60% at 78% 52%, color-mix(in oklab, var(--color-gold) 26%, var(--color-ink)), transparent 70%),
     var(--color-ink);
 }
@@ -32,13 +32,13 @@
 
 /* Les avis : nuit -> crème lumineux */
 #avis.fond-creme {
-  background: linear-gradient(180deg, var(--color-ink), transparent var(--fondu)), var(--f-creme);
+  background: linear-gradient(180deg, var(--color-ink) calc(var(--fondu) * 0), color-mix(in oklab, var(--color-ink) 96%, transparent) calc(var(--fondu) * 0.12), color-mix(in oklab, var(--color-ink) 86%, transparent) calc(var(--fondu) * 0.25), color-mix(in oklab, var(--color-ink) 68%, transparent) calc(var(--fondu) * 0.4), color-mix(in oklab, var(--color-ink) 46%, transparent) calc(var(--fondu) * 0.55), color-mix(in oklab, var(--color-ink) 26%, transparent) calc(var(--fondu) * 0.7), color-mix(in oklab, var(--color-ink) 9%, transparent) calc(var(--fondu) * 0.85), transparent calc(var(--fondu) * 1)), var(--f-creme);
 }
 
 /* Floriane : crème -> miel doré */
 .fond-miel {
   background:
-    linear-gradient(180deg, var(--f-creme), transparent var(--fondu)),
+    linear-gradient(180deg, var(--f-creme) calc(var(--fondu) * 0), color-mix(in oklab, var(--f-creme) 96%, transparent) calc(var(--fondu) * 0.12), color-mix(in oklab, var(--f-creme) 86%, transparent) calc(var(--fondu) * 0.25), color-mix(in oklab, var(--f-creme) 68%, transparent) calc(var(--fondu) * 0.4), color-mix(in oklab, var(--f-creme) 46%, transparent) calc(var(--fondu) * 0.55), color-mix(in oklab, var(--f-creme) 26%, transparent) calc(var(--fondu) * 0.7), color-mix(in oklab, var(--f-creme) 9%, transparent) calc(var(--fondu) * 0.85), transparent calc(var(--fondu) * 1)),
     linear-gradient(180deg, var(--f-miel-haut), var(--f-miel-bas));
 }
 .fond-miel .photo figcaption { color: var(--color-ink-2); }
@@ -46,16 +46,16 @@
 /* La bande des infos : miel -> nuit, sans interstice */
 .fond-miel + .band {
   margin-top: 0;
-  background: linear-gradient(180deg, var(--f-miel-bas), transparent var(--fondu-bande)), var(--color-ink);
+  background: linear-gradient(180deg, var(--f-miel-bas) calc(var(--fondu-bande) * 0), color-mix(in oklab, var(--f-miel-bas) 96%, transparent) calc(var(--fondu-bande) * 0.12), color-mix(in oklab, var(--f-miel-bas) 86%, transparent) calc(var(--fondu-bande) * 0.25), color-mix(in oklab, var(--f-miel-bas) 68%, transparent) calc(var(--fondu-bande) * 0.4), color-mix(in oklab, var(--f-miel-bas) 46%, transparent) calc(var(--fondu-bande) * 0.55), color-mix(in oklab, var(--f-miel-bas) 26%, transparent) calc(var(--fondu-bande) * 0.7), color-mix(in oklab, var(--f-miel-bas) 9%, transparent) calc(var(--fondu-bande) * 0.85), transparent calc(var(--fondu-bande) * 1)), var(--color-ink);
 }
 
 @media (max-width: 60rem) {
-  :root { --fondu: 5rem; --fondu-bande: 4.5rem; }
+  :root { --fondu: 7rem; --fondu-bande: 7rem; }
   #carte.section, .section--l.fond-nuit, #avis, .fond-miel { padding-bottom: var(--section-gap-s); }
-  .section--l.fond-nuit, #avis.fond-creme, .fond-miel { padding-top: var(--space-3xl); }
+  .section--l.fond-nuit, #avis.fond-creme, .fond-miel { padding-top: 7rem; }
   .fond-nuit {
     background:
-      linear-gradient(180deg, var(--f-sable), transparent var(--fondu)),
+      linear-gradient(180deg, var(--f-sable) calc(var(--fondu) * 0), color-mix(in oklab, var(--f-sable) 96%, transparent) calc(var(--fondu) * 0.12), color-mix(in oklab, var(--f-sable) 86%, transparent) calc(var(--fondu) * 0.25), color-mix(in oklab, var(--f-sable) 68%, transparent) calc(var(--fondu) * 0.4), color-mix(in oklab, var(--f-sable) 46%, transparent) calc(var(--fondu) * 0.55), color-mix(in oklab, var(--f-sable) 26%, transparent) calc(var(--fondu) * 0.7), color-mix(in oklab, var(--f-sable) 9%, transparent) calc(var(--fondu) * 0.85), transparent calc(var(--fondu) * 1)),
       radial-gradient(90% 40% at 50% 78%, color-mix(in oklab, var(--color-gold) 24%, var(--color-ink)), transparent 70%),
       var(--color-ink);
   }

@@ -313,7 +313,13 @@
   });
 
   window.addEventListener('scroll', planifier, { passive: true });
-  window.addEventListener('resize', () => { mesurer(); planifier(); });
+  // sur téléphone, la barre d'adresse qui se replie déclenche des « resize » : on ne remesure que si la largeur change
+  let largeurVue = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === largeurVue && matchMedia('(pointer: coarse)').matches) return;
+    largeurVue = window.innerWidth;
+    mesurer(); planifier();
+  });
   window.addEventListener('load', () => { mesurer(); planifier(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mesurer(); planifier(); });
 

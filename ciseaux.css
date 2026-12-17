@@ -14,7 +14,7 @@
 /* Photos du salon, présentées comme dans un magazine */
 .cadre { position: absolute; margin: 0; padding: 8px; background: var(--color-paper-2); border: 1px solid var(--color-gold, #c89b52); box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.35); }
 .cadre img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(0.28) saturate(0.94) brightness(0.96); }
-.cadre figcaption { padding: 8px 2px 0; font: 400 0.95rem/1.2 var(--font-display); letter-spacing: 0.04em; color: var(--trait); }
+.cadre figcaption { padding: 8px 0 0; text-align: center; font: 400 0.95rem/1.2 var(--font-display); letter-spacing: 0.04em; color: var(--trait); }
 .cadre--1 { width: min(21vw, 300px, 34vh); left: 5%; top: 7%; }
 .cadre--2 { width: min(17vw, 250px, 28vh); left: 9%; bottom: 7%; }
 .cadre--3 { width: min(19vw, 280px, 31vh); right: 6%; top: 12%; }
