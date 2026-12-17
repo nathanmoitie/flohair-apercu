@@ -64,7 +64,15 @@
   const suiv = el('button', 'avis__fleche', '→'); suiv.type = 'button'; suiv.setAttribute('aria-label', 'Avis suivant');
   prec.addEventListener('click', () => aller(courant - 1, true));
   suiv.addEventListener('click', () => aller(courant + 1, true));
-  nav.append(prec, suiv);
+  const sw = el('button', 'sw'); sw.type = 'button'; sw.setAttribute('role', 'switch');
+  sw.setAttribute('aria-label', 'Défilement automatique des avis'); sw.setAttribute('aria-checked', String(!calme));
+  const piste = el('span', 'sw__piste'); piste.append(el('span', 'sw__bouton'));
+  sw.append(piste, el('span', null, 'Auto'));
+  sw.addEventListener('click', () => {
+    auto = !auto; sw.setAttribute('aria-checked', String(auto));
+    sw.classList.remove('ecrase'); void sw.offsetWidth; sw.classList.add('ecrase');
+  });
+  nav.append(sw, prec, suiv);
   pied.append(barres, compteur, nav);
 
   scene.append(pile, pied);
@@ -74,13 +82,12 @@
   section.classList.add('avis-actif');
 
   /* ---------- lecture ---------- */
-  let courant = -1, depart = 0, restant = 0, raf = 0, enPause = false, visible = false, manuel = calme;
+  let courant = -1, depart = 0, restant = 0, raf = 0, enPause = false, visible = false, auto = !calme;
 
   const nombre = (n) => String(n + 1).padStart(2, '0') + ' / ' + String(avis.length).padStart(2, '0');
 
   const aller = (n, parUtilisateur = false) => {
     const i = (n + avis.length) % avis.length;
-    if (parUtilisateur && !calme) manuel = false;
     const ancien = courant;
     courant = i;
     diapos.forEach((d, k) => {
@@ -100,7 +107,7 @@
     relancer();
   };
 
-  const fige = () => enPause || !visible || document.hidden || manuel;
+  const fige = () => enPause || !visible || document.hidden || !auto;
   const relancer = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
   const tick = (t) => {
     if (fige()) { depart = t - (duree(avis[courant]) - restant); raf = requestAnimationFrame(tick); return; }
