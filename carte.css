@@ -124,6 +124,18 @@
   transition: opacity .55s var(--ease-out) calc(.2s + var(--i, 0) * 80ms), transform .55s var(--ease-out) calc(.2s + var(--i, 0) * 80ms);
 }
 
+/* ---- Les prestations remplissent la carte : moins de lignes = lignes plus hautes et texte plus grand ---- */
+@media (min-width: 60.01rem) {
+  .carte--pin .panel { display: flex; flex-direction: column; }
+  .carte--pin .panel[hidden] { display: flex; }
+  .carte--pin .panel .rows { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .carte--pin .panel .rows li { flex: 1 1 0; align-items: center; padding-block: var(--space-xs); }
+  .carte--pin .panel h3 { font-size: calc(1.6rem + (7 - var(--n, 7)) * 0.08rem); }
+  .carte--pin .rows .svc { font-size: calc(1.1rem + (7 - var(--n, 7)) * 0.12rem); }
+  .carte--pin .rows .svc small { font-size: calc(0.8rem + (7 - var(--n, 7)) * 0.03rem); }
+  .carte--pin .rows .eur { font-size: calc(1.55rem + (7 - var(--n, 7)) * 0.2rem); }
+}
+
 .carte-pin + .carte__foot { margin-top: var(--space-md); }
 
 /* ---- Téléphone et petites tablettes ---- */

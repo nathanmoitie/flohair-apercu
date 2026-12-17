@@ -202,7 +202,9 @@
 
   panneaux.forEach((p) => {
     p.hidden = false;
-    p.querySelectorAll('.rows li').forEach((li, k) => li.style.setProperty('--i', k));
+    const lignes = p.querySelectorAll('.rows li');
+    lignes.forEach((li, k) => li.style.setProperty('--i', k));
+    p.style.setProperty('--n', lignes.length);
   });
 
   const figures = [...scene.querySelectorAll('.siege')];
